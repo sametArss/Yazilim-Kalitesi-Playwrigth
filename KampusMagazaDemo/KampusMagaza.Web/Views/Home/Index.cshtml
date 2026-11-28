@@ -1,0 +1,65 @@
+@model List<Product>
+@{
+    ViewData["Title"] = "Ürünler";
+    string currentSearch = ViewBag.Search ?? "";
+    string currentCategory = ViewBag.Category ?? "Tümü";
+    string[] categories = ViewBag.Categories ?? Array.Empty<string>();
+}
+
+<section class="hero">
+    <h1>Kampüs Mağaza</h1>
+    <p>Öğrenciler için teknoloji, aksesuar ve kırtasiye ürünleri — hızlı ve güvenli alışveriş.</p>
+</section>
+
+<section class="toolbar">
+    <form method="get" action="/" class="search-form">
+        <input type="text" name="search" value="@currentSearch"
+               placeholder="Ürün ara (ör. Klavye, Kulaklık)..."
+               aria-label="Ürün ara" class="input" />
+        <input type="hidden" name="category" value="@currentCategory" />
+        <button type="submit" class="btn btn-primary">Ara</button>
+        @if (!string.IsNullOrEmpty(currentSearch) || currentCategory != "Tümü")
+        {
+            <a href="/" class="btn btn-outline">Temizle</a>
+        }
+    </form>
+
+    <div class="categories" role="group" aria-label="Kategoriler">
+        @foreach (var cat in categories)
+        {
+            var active = cat == currentCategory ? "cat-btn active" : "cat-btn";
+            <a href="/?category=@cat&search=@currentSearch" class="@active">@cat</a>
+        }
+    </div>
+</section>
+
+@if (!Model.Any())
+{
+    <div class="empty-box" data-testid="no-products">
+        <p>Aradığınız kritere uygun ürün bulunamadı.</p>
+        <a href="/" class="btn btn-primary">Tüm Ürünleri Gör</a>
+    </div>
+}
+else
+{
+    <section class="product-grid" data-testid="product-grid">
+        @foreach (var p in Model)
+        {
+            <article class="product-card" data-testid="product-card">
+                <div class="product-icon">@p.Icon</div>
+                <span class="badge">@p.Category</span>
+                <h3>@p.Name</h3>
+                <p class="desc">@p.Description</p>
+                <div class="card-footer">
+                    <span class="price" data-testid="product-price">@p.Price.ToString("N0") TL</span>
+                    <form asp-controller="Cart" asp-action="Add" method="post">
+                        <input type="hidden" name="productId" value="@p.Id" />
+                        <button type="submit" class="btn btn-green" aria-label="@p.Name Sepete Ekle">
+                            Sepete Ekle
+                        </button>
+                    </form>
+                </div>
+            </article>
+        }
+    </section>
+}

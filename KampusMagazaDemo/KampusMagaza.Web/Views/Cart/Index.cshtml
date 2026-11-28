@@ -1,0 +1,93 @@
+@model List<CartItem>
+@{
+    ViewData["Title"] = "Sepetim";
+    decimal total = ViewBag.Total ?? 0m;
+}
+
+<h2 class="page-title">Alışveriş Sepetim</h2>
+
+@if (ViewBag.Error != null)
+{
+    <div class="alert alert-error" role="alert" data-testid="checkout-error">@ViewBag.Error</div>
+}
+
+@if (!Model.Any())
+{
+    <div class="empty-box" data-testid="empty-cart">
+        <p>Sepetinizde henüz ürün bulunmuyor.</p>
+        <a href="/" class="btn btn-primary">Alışverişe Başla</a>
+    </div>
+}
+else
+{
+    <div class="cart-layout">
+        <div class="card">
+            <table class="cart-table">
+                <thead>
+                    <tr>
+                        <th>Ürün</th>
+                        <th>Birim Fiyat</th>
+                        <th>Adet</th>
+                        <th>Toplam</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr data-testid="cart-row">
+                            <td><strong>@item.ProductName</strong></td>
+                            <td>@item.UnitPrice.ToString("N0") TL</td>
+                            <td>
+                                <div class="qty-controls">
+                                    <form asp-controller="Cart" asp-action="UpdateQuantity" method="post" class="inline-form">
+                                        <input type="hidden" name="productId" value="@item.ProductId" />
+                                        <input type="hidden" name="delta" value="-1" />
+                                        <button type="submit" class="qty-btn" aria-label="@item.ProductName azalt">-</button>
+                                    </form>
+                                    <span data-testid="item-qty">@item.Quantity</span>
+                                    <form asp-controller="Cart" asp-action="UpdateQuantity" method="post" class="inline-form">
+                                        <input type="hidden" name="productId" value="@item.ProductId" />
+                                        <input type="hidden" name="delta" value="1" />
+                                        <button type="submit" class="qty-btn" aria-label="@item.ProductName artır">+</button>
+                                    </form>
+                                </div>
+                            </td>
+                            <td data-testid="line-total"><strong>@item.LineTotal.ToString("N0") TL</strong></td>
+                            <td>
+                                <form asp-controller="Cart" asp-action="Remove" method="post" class="inline-form">
+                                    <input type="hidden" name="productId" value="@item.ProductId" />
+                                    <button type="submit" class="btn btn-danger btn-sm">Kaldır</button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+
+            <div class="total-bar">
+                <span>Genel Toplam:</span>
+                <strong data-testid="cart-total">@total.ToString("N0") TL</strong>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>Siparişi Tamamla</h3>
+            <form asp-controller="Cart" asp-action="Checkout" method="post" class="stack-form" novalidate>
+                <div class="form-group">
+                    <label for="fullName">Ad Soyad</label>
+                    <input id="fullName" name="fullName" type="text" value="@ViewBag.FullName"
+                           placeholder="Örn. Samet Yılmaz" class="input" />
+                </div>
+
+                <div class="form-group">
+                    <label for="address">Teslimat Adresi</label>
+                    <textarea id="address" name="address" rows="3"
+                              placeholder="Kampüs yurt veya fakülte adresi..." class="input">@ViewBag.Address</textarea>
+                </div>
+
+                <button type="submit" class="btn btn-green btn-block">Siparişi Onayla</button>
+            </form>
+        </div>
+    </div>
+}

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Kampüs Mağaza</title>
+    <link rel="stylesheet" href="~/css/site.css" />
+</head>
+<body>
+    <header class="navbar">
+        <div class="container nav-inner">
+            <a href="/" class="brand">🛒 Kampüs<span>Mağaza</span></a>
+            <nav class="nav-links">
+                <a href="/" class="nav-link">Ürünler</a>
+                <a href="/Cart" class="nav-link cart-pill" data-testid="cart-link">
+                    Sepet (<span data-testid="cart-count">@(ViewBag.CartCount ?? 0)</span>)
+                </a>
+                @if (ViewBag.UserName != null)
+                {
+                    <span class="user-badge" data-testid="user-greeting">Merhaba, @ViewBag.UserName</span>
+                    <form asp-controller="Account" asp-action="Logout" method="post" class="inline-form">
+                        <button type="submit" class="btn btn-outline btn-sm">Çıkış Yap</button>
+                    </form>
+                }
+                else
+                {
+                    <a href="/Account/Login" class="btn btn-primary btn-sm">Giriş Yap</a>
+                }
+            </nav>
+        </div>
+    </header>
+
+    <main class="container main-content">
+        @if (TempData["Success"] != null)
+        {
+            <div class="alert alert-success" role="status" data-testid="toast-success">@TempData["Success"]</div>
+        }
+        @RenderBody()
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            Yazılım Kalitesi ve Testi Dersi — Playwright Canlı Demo Uygulaması (ASP.NET Core MVC)
+        </div>
+    </footer>
+</body>
+</html>

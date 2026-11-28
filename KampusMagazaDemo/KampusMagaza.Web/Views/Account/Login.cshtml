@@ -1,0 +1,29 @@
+@{
+    ViewData["Title"] = "Giriş Yap";
+}
+
+<section class="auth-card">
+    <h2>Hesabına Giriş Yap</h2>
+    <p class="muted">Demo hesabı: <strong>ogrenci@kampus.edu.tr</strong> / Şifre: <strong>123456</strong></p>
+
+    @if (ViewBag.Error != null)
+    {
+        <div class="alert alert-error" role="alert" data-testid="login-error">@ViewBag.Error</div>
+    }
+
+    <form asp-controller="Account" asp-action="Login" method="post" class="stack-form">
+        <div class="form-group">
+            <label for="email">E-posta</label>
+            <input id="email" name="email" type="email" value="@ViewBag.Email"
+                   placeholder="ogrenci@kampus.edu.tr" class="input" required />
+        </div>
+
+        <div class="form-group">
+            <label for="password">Şifre</label>
+            <input id="password" name="password" type="password"
+                   placeholder="Şifrenizi girin" class="input" required />
+        </div>
+
+        <button type="submit" class="btn btn-green btn-block">Giriş Yap</button>
+    </form>
+</section>

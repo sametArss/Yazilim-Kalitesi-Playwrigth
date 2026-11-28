@@ -1,0 +1,19 @@
+@model OrderConfirmation
+@{
+    ViewData["Title"] = "Sipariş Onaylandı";
+}
+
+<section class="success-card" data-testid="order-success">
+    <div class="check-circle">✓</div>
+    <h2>Siparişiniz Alındı!</h2>
+    <p>Teşekkürler <strong>@Model.FullName</strong>, siparişiniz hazırlanıyor.</p>
+
+    <div class="order-summary">
+        <div><span>Sipariş No:</span> <strong data-testid="order-number">@Model.OrderNumber</strong></div>
+        <div><span>Ürün Adedi:</span> <strong>@Model.ItemCount</strong></div>
+        <div><span>Teslimat Adresi:</span> <strong>@Model.Address</strong></div>
+        <div><span>Ödenen Tutar:</span> <strong data-testid="order-total">@Model.TotalAmount.ToString("N0") TL</strong></div>
+    </div>
+
+    <a href="/" class="btn btn-primary">Alışverişe Devam Et</a>
+</section>

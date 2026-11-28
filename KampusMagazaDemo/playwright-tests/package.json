@@ -1,0 +1,16 @@
+{
+  "name": "kampus-magaza-playwright-tests",
+  "version": "1.0.0",
+  "description": "Yazılım Kalitesi ve Testi dersi Playwright E2E canlı demo testleri",
+  "scripts": {
+    "test": "playwright test",
+    "test:ui": "playwright test --ui",
+    "test:headed": "playwright test --headed",
+    "codegen": "playwright codegen http://localhost:5050",
+    "report": "playwright show-report"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.52.0",
+    "@types/node": "^22.0.0"
+  }
+}
